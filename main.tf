@@ -38,3 +38,12 @@ module "eks" {
   subnet_ids      = module.vpc.private_subnet_ids
   node_groups     = var.node_groups
 }
+
+module "rds" {
+  source             = "./modules/rds"
+  name               = "myapp-db"
+  vpc_id             = module.vpc.vpc_id
+  private_subnet_ids = module.vpc.private_subnets
+  eks_node_sg_id     = module.eks.node_sg_id
+  password           = "SuperSecretPass123"
+}
